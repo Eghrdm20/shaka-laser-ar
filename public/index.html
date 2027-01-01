@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="شاكا ليزر AR — لعبة ليزر تاج بالواقع المعزز للهواتف (أندرويد وآيفون) مع لعب جماعي عبر رمز خاص، موجات درونز وزعماء، تخصيص أسلحة، بطاقة شاكا، وصناديق إمداد مجانية." />
+  <meta name="theme-color" content="#0e151c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="شاكا ليزر" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/shaka-icon.jpg" />
+  <link rel="icon" type="image/jpeg" href="/assets/shaka-icon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Chakra+Petch:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>شاكا ليزر AR | لعبة الليزر بالواقع المعزز</title>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <img src="/assets/shaka-icon.jpg" alt="شعار شاكا ليزر" class="brand-icon" />
+        <div>
+          <span class="brand-name">شاكا ليزر AR</span>
+          <span class="brand-sub" id="header-player-tag">مقاتل شاكا</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <div class="xp-chip" id="header-xp-chip">
+          <span class="xp-tier" id="header-tier">المرتبة 2</span>
+          <span class="xp-val num" id="header-xp">310 XP</span>
+        </div>
+        <button class="icon-btn" id="btn-open-safety" aria-label="إرشادات السلامة والإعدادات" title="السلامة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Views -->
+    <main class="main-content" id="main-content">
+      <!-- HOME / PLAY VIEW -->
+      <section id="view-play" class="view active">
+        <div class="hero-card">
+          <div class="hero-info">
+            <h1 class="hero-title">وجّه هاتفك وأطلق شعاعك</h1>
+            <p class="hero-desc">استخدم كاميرا الهاتف والالتفاف بجسمك لإصابة الطائرات المسيّرة والزعماء أو منافسة أصدقائك وجهاً لوجه.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btn-quick-solo">ابدأ تحدي الدرونز</button>
+              <button class="btn btn-secondary" id="btn-open-join">انضم برمز غرفة</button>
+            </div>
+          </div>
+          <div class="hero-blaster" id="home-blaster-preview"></div>
+        </div>
+
+        <div class="section-head">
+          <h2>أنماط اللعب</h2>
+          <span class="muted">متاح على أندرويد وآيفون</span>
+        </div>
+
+        <div class="mode-grid">
+          <article class="mode-card" id="card-mode-solo">
+            <div class="mode-tag tag-lime">فردي · دون اتصال</div>
+            <h3>موجات الدرونز والزعماء</h3>
+            <p>واجه 4 موجات متصاعدة من طائرات الاستطلاع والدروع والزعيم «نواة التيتان» داخل غرفتك.</p>
+            <button class="btn btn-block btn-secondary" id="btn-start-solo">تشغيل الوضع الفردي</button>
+          </article>
+
+          <article class="mode-card" id="card-mode-ffa">
+            <div class="mode-tag tag-coral">جماعي · حتى 4 لاعبين</div>
+            <h3>اللعب الحر (Free For All)</h3>
+            <p>أنشئ غرفة خاصة وشارك الرمز مع أصدقائك للتنافس كل لاعب ضد الآخر.</p>
+            <button class="btn btn-block btn-coral" id="btn-create-ffa">إنشاء غرفة لعب حر</button>
+          </article>
+
+          <article class="mode-card" id="card-mode-teams">
+            <div class="mode-tag tag-cyan">جماعي · حتى 6 لاعبين</div>
+            <h3>وضع الفرق (Teams)</h3>
+            <p>تحدّي فريق المرجان ضد فريق المحيط حتى 3 ضد 3 عبر رمز غرفة خاص.</p>
+            <button class="btn btn-block btn-cyan" id="btn-create-teams">إنشاء غرفة فرق</button>
+          </article>
+        </div>
+
+        <div class="safety-strip">
+          <div>
+            <strong>تذكير السلامة:</strong> العب في مكان داخلي خاص أو فناء مسوّر ومضاء، لا تركض أثناء النظر للشاشة، ولا تصوّب إلا نحو المشاركين الموافقين.
+          </div>
+          <button class="btn-link" id="btn-strip-safety">عرض الإرشادات الكاملة</button>
+        </div>
+      </section>
+
+      <!-- LOBBY VIEW -->
+      <section id="view-lobby" class="view">
+        <div class="lobby-header">
+          <div>
+            <h2 id="lobby-title">غرفة اللعب الجماعي</h2>
+            <p class="muted" id="lobby-subtitle">شارك الرمز مع أصدقائك للانضمام</p>
+          </div>
+          <div class="room-code-box">
+            <span class="muted">رمز الغرفة</span>
+            <strong class="room-code num" id="lobby-room-code">-----</strong>
+            <button class="btn-link" id="btn-copy-code">نسخ</button>
+          </div>
+        </div>
+
+        <div class="lobby-players" id="lobby-players"></div>
+
+        <div class="lobby-controls">
+          <button class="btn btn-secondary hidden" id="btn-switch-team">تبديل الفريق</button>
+          <button class="btn btn-secondary" id="btn-add-bot">إضافة روبوت تدريب</button>
+          <button class="btn btn-primary" id="btn-start-mp-match">بدء المباراة</button>
+          <button class="btn btn-ghost" id="btn-leave-lobby">مغادرة الغرفة</button>
+        </div>
+      </section>
+
+      <!-- ARMORY / CUSTOMIZATION VIEW -->
+      <section id="view-armory" class="view">
+        <div class="section-head">
+          <h2>ورشة تخصيص السلاح</h2>
+          <span class="muted">القطع المملوكة قابلة للتركيب على أي سلاح متوافق</span>
+        </div>
+
+        <div class="armory-layout">
+          <div class="armory-stage">
+            <div class="weapon-tabs" id="weapon-tabs"></div>
+            <div class="blaster-showcase" id="armory-blaster-preview"></div>
+            <div class="stats-grid" id="armory-stats"></div>
+            <div class="tagcard-preview-wrap">
+              <span class="muted">بطاقة العلامة المفعّلة</span>
+              <div id="armory-tagcard-preview" class="tagcard-preview"></div>
+            </div>
+          </div>
+
+          <div class="armory-picker">
+            <div class="category-tabs" id="armory-cat-tabs">
+              <button class="cat-tab active" data-cat="parts">قطع السلاح</button>
+              <button class="cat-tab" data-cat="cosmetics">الزينة والأشكال</button>
+            </div>
+            <div class="sub-tabs" id="armory-sub-tabs"></div>
+            <div class="items-grid" id="armory-items-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHAKA PASS VIEW -->
+      <section id="view-pass" class="view">
+        <div class="pass-hero">
+          <div>
+            <h2 id="pass-season-title">بطاقة شاكا — الموسم 1: أمواج النور</h2>
+            <p class="muted">العب لجمع نقاط الخبرة (XP) وفتح المكافآت المجانية. جميع مكافآت Elite واضحة ومعروفة مسبقاً.</p>
+          </div>
+          <div class="pass-elite-cta">
+            <button class="btn btn-gold" id="btn-toggle-elite">فتح مسار Elite التجريبي</button>
+            <span class="muted" id="pass-elite-note">مرة واحدة في الموسم · $4.99</span>
+          </div>
+        </div>
+
+        <div class="pass-progress-card">
+          <div class="pass-progress-top">
+            <span id="pass-tier-label">المرتبة 1 / 12</span>
+            <span class="num" id="pass-xp-label">0 / 250 XP</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="pass-progress-fill"></div></div>
+        </div>
+
+        <div class="pass-tracks-legend">
+          <span class="legend-free">المسار المجاني (للجميع)</span>
+          <span class="legend-elite">المسار النخبوي (Elite)</span>
+        </div>
+        <div class="pass-tiers-list" id="pass-tiers-list"></div>
+      </section>
+
+      <!-- SUPPLY CRATES VIEW -->
+      <section id="view-crates" class="view">
+        <div class="section-head">
+          <h2>صناديق الإمداد</h2>
+          <span class="muted">تُربح باللعب فقط ولا تُباع بالمال</span>
+        </div>
+        <div class="crates-grid" id="crates-grid"></div>
+      </section>
+
+      <!-- SAFETY & SETTINGS VIEW -->
+      <section id="view-safety" class="view">
+        <div class="section-head">
+          <h2>إرشادات السلامة والإعدادات</h2>
+          <span class="muted">صحتك وسلامة من حولك أولاً</span>
+        </div>
+
+        <div class="safety-grid">
+          <article class="safety-card">
+            <h3>1. المكان المناسب</h3>
+            <p>العب فقط في مكان داخلي خاص أو فناء مسوّر، مضاء جيداً وخالٍ من العوائق أو السلالم أو الزجاج. يُمنع اللعب في الأماكن العامة أو الشوارع.</p>
+          </article>
+          <article class="safety-card">
+            <h3>2. تجنب الإصابات</h3>
+            <p>لا تركض أو تقفز أثناء اللعب وأنت تنظر في شاشة الهاتف. التفت بهدوء مع مراقبة محيطك.</p>
+          </article>
+          <article class="safety-card">
+            <h3>3. موافقة الآخرين</h3>
+            <p>لا توجّه الكاميرا أو السلاح الافتراضي إلا نحو الأشخاص الذين وافقوا صراحةً على المشاركة في اللعبة.</p>
+          </article>
+          <article class="safety-card">
+            <h3>4. تحذير الأضواء الومضية</h3>
+            <p>تستخدم اللعبة تأثيرات ضوئية ومضية. إذا كنت تعاني من حساسية الضوء أو نوبات الصرع، فعّل وضع «تخفيف الوميض» أدناه.</p>
+          </article>
+        </div>
+
+        <div class="settings-panel">
+          <h3>إعدادات اللاعب والهاتف</h3>
+          <div class="setting-row">
+            <label for="input-player-name">اسم اللاعب</label>
+            <div class="inline-field">
+              <input type="text" id="input-player-name" maxlength="18" placeholder="اكتب اسمك" />
+              <button class="btn btn-secondary btn-sm" id="btn-save-name">حفظ</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>تخفيف الأضواء الومضية (للحساسية الضوئية)</strong>
+              <div class="muted">يقلل السطوع المفاجئ والاهتزاز أثناء الإطلاق</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-reduced-flash" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>تفعيل كاميرا الواقع المعزز (AR)</strong>
+              <div class="muted">تستخدم الكاميرا الخلفية على أندرويد وآيفون (مع خلفية غرفة بديلة تلقائياً عند التعذر)</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-camera" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>المؤثرات الصوتية</strong>
+              <div class="muted">أصوات الليزر والإصابات وصناديق الإمداد</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-sound" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="pwa-tip">
+            <strong>التثبيت على أندرويد وآيفون:</strong>
+            افتح اللعبة من متصفح Chrome (أندرويد) أو Safari (آيفون)، ثم اختر <em>مشاركة ← إضافة إلى الشاشة الرئيسية</em> لتعمل بملء الشاشة مثل تطبيق أصلي.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-btn active" data-view="play">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>العب</span>
+      </button>
+      <button class="nav-btn" data-view="armory">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span>الترسانة</span>
+      </button>
+      <button class="nav-btn" data-view="pass">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>شاكا باس</span>
+      </button>
+      <button class="nav-btn" data-view="crates">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span>الإمدادات</span>
+      </button>
+      <button class="nav-btn" data-view="safety">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>السلامة</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- FULLSCREEN AR COMBAT OVERLAY -->
+  <div id="ar-screen" class="ar-screen hidden">
+    <video id="ar-video" class="ar-video" playsinline webkit-playsinline muted></video>
+    <canvas id="ar-canvas" class="ar-canvas"></canvas>
+
+    <!-- HUD Top -->
+    <div class="hud-top">
+      <div class="hud-vitals">
+        <div class="vital-bar shield"><div id="hud-shield-fill"></div></div>
+        <div class="vital-bar hp"><div id="hud-hp-fill"></div></div>
+        <div class="hud-vital-nums num"><span id="hud-hp-text">100</span> HP · <span id="hud-shield-text">50</span> SH</div>
+      </div>
+
+      <div class="hud-center-info">
+        <div id="hud-wave-or-time" class="num">الموجة 1</div>
+        <div id="hud-score-line" class="hud-subline num">0 نقطة</div>
+      </div>
+
+      <button class="hud-icon-btn" id="btn-exit-match" aria-label="إنهاء الجولة">خروج</button>
+    </div>
+
+    <!-- Wave / Feed Banner -->
+    <div id="hud-wave-banner" class="wave-banner hidden"></div>
+    <div id="hud-kill-feed" class="kill-feed"></div>
+
+    <!-- Side sensor controls -->
+    <div class="hud-side-tools">
+      <button class="hud-tool-btn" id="btn-hud-gyro" title="تفعيل الجيروسكوب للالتفاف بالجسم">جيروسكوب</button>
+      <button class="hud-tool-btn" id="btn-hud-camera" title="تبديل الكاميرا / ساحة الغرفة">كاميرا</button>
+      <button class="hud-tool-btn" id="btn-hud-recenter" title="إعادة معايرة المركز">معايرة</button>
+    </div>
+
+    <!-- First-person custom weapon -->
+    <div class="fp-blaster" id="fp-blaster"></div>
+
+    <!-- Bottom Controls -->
+    <div class="hud-bottom">
+      <div class="ammo-box">
+        <div class="ammo-nums num"><span id="hud-ammo">24</span><span class="ammo-sep">/</span><span id="hud-ammo-max">24</span></div>
+        <button class="btn-reload" id="btn-hud-reload">إعادة شحن</button>
+      </div>
+      <div class="hud-hint">اسحب الشاشة أو التف بجسمك للتصويب</div>
+      <button class="fire-btn" id="btn-hud-fire" aria-label="إطلاق الليزر">
+        <span>إطلاق</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Safety Onboarding Modal -->
+  <div id="modal-safety" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="safety-modal-title">
+    <div class="modal-card">
+      <h2 id="safety-modal-title">إرشادات السلامة قبل اللعب</h2>
+      <p class="muted">بما أن اللعبة تعتمد على الكاميرا والحركة الحقيقية، يرجى قراءة القواعد التالية والموافقة عليها:</p>
+      <ul class="safety-checklist">
+        <li><strong>المكان المناسب:</strong> العب في مكان داخلي خاص أو فناء مسوّر مضاء وخالٍ من العوائق أو السلالم (ممنوع في الأماكن العامة).</li>
+        <li><strong>تجنب الإصابات:</strong> لا تركض أو تقفز أثناء النظر إلى شاشة الهاتف.</li>
+        <li><strong>موافقة الآخرين:</strong> لا توجّه الكاميرا أو السلاح إلا نحو الأشخاص الذين وافقوا على المشاركة.</li>
+        <li><strong>تحذير الأضواء:</strong> توجد أضواء ومضية قد تؤثر على من يعانون من حساسية الضوء أو الصرع.</li>
+      </ul>
+      <label class="checkbox-row">
+        <input type="checkbox" id="modal-reduced-flash" />
+        <span>تفعيل وضع تخفيف الأضواء الومضية</span>
+      </label>
+      <button class="btn btn-primary btn-block" id="btn-accept-safety">أوافق وسألعب بأمان</button>
+    </div>
+  </div>
+
+  <!-- Join Room Modal -->
+  <div id="modal-join" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>الانضمام لغرفة خاصة</h2>
+      <p class="muted">أدخل رمز الغرفة المكوّن من 5 أحرف أو أرقام للانضمام إلى أصدقائك.</p>
+      <input type="text" id="input-room-code" class="code-input num" maxlength="6" placeholder="مثال: SHK42" />
+      <div class="error-msg hidden" id="join-error"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-confirm-join">انضمام</button>
+        <button class="btn btn-ghost" id="btn-cancel-join">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Crate Reveal Modal -->
+  <div id="modal-crate" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div id="crate-reveal-rarity" class="reveal-rarity">نادر</div>
+      <h2 id="crate-reveal-title">اسم المكافأة</h2>
+      <p id="crate-reveal-desc" class="muted"></p>
+      <button class="btn btn-primary btn-block" id="btn-close-crate">رائع!</button>
+    </div>
+  </div>
+
+  <!-- Post Match Results Modal -->
+  <div id="modal-results" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div id="results-badge" class="reveal-rarity">انتهت الجولة</div>
+      <h2 id="results-title">نتيجة المباراة</h2>
+      <div id="results-stats" class="results-stats"></div>
+      <div id="results-ranking" class="results-ranking"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-results-again">العودة للعب</button>
+        <button class="btn btn-secondary" id="btn-results-crates">فتح الإمدادات</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/blaster.js"></script>
+  <script src="/js/multiplayer.js"></script>
+  <script src="/js/engine.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

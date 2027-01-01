@@ -1,0 +1,20 @@
+{
+  "name": "شاكا ليزر AR",
+  "short_name": "شاكا ليزر",
+  "description": "لعبة التصويب بالليزر والواقع المعزز الجماعية والفردية لأندرويد وآيفون.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "portrait-primary",
+  "background_color": "#0e151c",
+  "theme_color": "#0e151c",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/assets/shaka-icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
