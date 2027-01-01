@@ -4,7 +4,7 @@ const express = require('express');
 const { WebSocketServer, WebSocket } = require('ws');
 
 const PORT = Number(process.env.PORT) || 8080;
-const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
+const HOST = process.env.HOST || ((process.env.K_SERVICE || process.env.RENDER) ? '0.0.0.0' : '127.0.0.1');
 
 const app = express();
 app.use(express.json());
